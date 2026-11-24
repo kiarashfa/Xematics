@@ -10,6 +10,7 @@
   "scripts": {
     "dev": "pnpm --filter @xematics/web dev",
     "build": "pnpm --filter @xematics/web build",
+    "brand": "pnpm --filter @xematics/web brand",
     "lint": "eslint .",
     "format": "prettier --write . !pnpm-lock.yaml",
     "format:check": "prettier --check . !pnpm-lock.yaml",

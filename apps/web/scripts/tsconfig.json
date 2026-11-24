@@ -1,0 +1,12 @@
+{
+  // Build scripts of the site, checked on their own by `pnpm typecheck` (tsc -p scripts).
+  // brand/brand.ts is the social card layout shared with the author's other sites and is kept
+  // identical everywhere, so this one check of the site's strictest settings is relaxed here.
+  "extends": "../tsconfig.json",
+  "compilerOptions": {
+    "noUncheckedIndexedAccess": false,
+    "types": ["node"]
+  },
+  "include": ["**/*.ts"],
+  "exclude": []
+}

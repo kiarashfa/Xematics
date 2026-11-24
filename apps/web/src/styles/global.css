@@ -1,4 +1,6 @@
 @import 'tailwindcss';
+/* Build scripts (the social card generator) are not site markup; keep their words out of the CSS. */
+@source not '../../scripts';
 
 /*
  * Journal design tokens. light-dark() follows color-scheme: the system preference by default,

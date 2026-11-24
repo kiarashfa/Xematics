@@ -93,15 +93,34 @@ test('pages carry link-preview metadata and the preview image exists', async ({
 }) => {
   await page.goto('./guide/');
   const image = await page.locator('meta[property="og:image"]').getAttribute('content');
-  expect(image).toMatch(/\/og\.png$/);
+  expect(image).toMatch(/\/og-image\.jpg$/);
+  await expect(page.locator('meta[name="twitter:image"]')).toHaveAttribute('content', image!);
+  await expect(page.locator('meta[property="og:image:width"]')).toHaveAttribute('content', '1280');
+  await expect(page.locator('meta[property="og:image:height"]')).toHaveAttribute('content', '640');
+  await expect(page.locator('meta[property="og:image:type"]')).toHaveAttribute(
+    'content',
+    'image/jpeg',
+  );
   await expect(page.locator('meta[property="og:title"]')).toHaveAttribute(
     'content',
     'Syntax and export guide · Xematics',
   );
-  const png = await request.get('./og.png');
-  expect(png.headers()['content-type']).toBe('image/png');
-  expect((await png.body()).readUInt32BE(16)).toBe(1200);
+  const jpeg = await request.get('./og-image.jpg');
+  expect(jpeg.headers()['content-type']).toBe('image/jpeg');
+  expect(jpegSize(await jpeg.body())).toEqual({ width: 1280, height: 640 });
 });
+
+/** Pixel size from the first start-of-frame segment of a JPEG file. */
+function jpegSize(bytes: Buffer): { width: number; height: number } {
+  let at = 2;
+  while (at + 9 <= bytes.length) {
+    const marker = bytes.readUInt8(at + 1);
+    const isFrame = marker >= 0xc0 && marker <= 0xcf && ![0xc4, 0xc8, 0xcc].includes(marker);
+    if (isFrame) return { height: bytes.readUInt16BE(at + 5), width: bytes.readUInt16BE(at + 7) };
+    at += 2 + bytes.readUInt16BE(at + 2);
+  }
+  throw new Error('No JPEG frame header found.');
+}
 
 test('masthead shows today as a dateline; footer shows the copyright years', async ({ page }) => {
   await page.goto('./');

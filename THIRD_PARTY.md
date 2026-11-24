@@ -23,7 +23,7 @@ Xematics includes and uses the third-party software and fonts listed below. Each
 | yaml                                          | 2.9.1            | ISC        | <https://eemeli.org/yaml/>                                |
 | Svelte (editor runtime)                       | 5.57.3           | MIT        | <https://svelte.dev>                                      |
 
-## Used by the command-line tool and the site build
+## Used by the command-line tool
 
 | Component                                         | Version | License | Source                               |
 | ------------------------------------------------- | ------- | ------- | ------------------------------------ |
@@ -39,6 +39,6 @@ Xematics includes and uses the third-party software and fonts listed below. Each
 
 ## Licenses in short
 
-All fonts are under the SIL Open Font License 1.1, except Latin Modern, which is under the GUST Font License, MathJax and its font data under the Apache License 2.0 (the math glyphs come from New Computer Modern, released under the GUST Font License and the GPL 3 with its font exception), resvg under the Mozilla Public License 2.0, HarfBuzz under its "Old MIT" license (<https://github.com/harfbuzz/harfbuzz/blob/main/COPYING>), and the other libraries under the MIT or ISC licenses. Everything is used unmodified. Diagrams contain outlines of the label fonts, or small embedded subsets of them when text stays editable, which these licenses allow. resvg is used only by the command-line tool and to draw the site's preview image; it is not part of the website. Development tools (TypeScript, ESLint, Prettier, Vitest, Playwright, axe-core, fast-check) are used only to build and test Xematics.
+All fonts are under the SIL Open Font License 1.1, except Latin Modern, which is under the GUST Font License, MathJax and its font data under the Apache License 2.0 (the math glyphs come from New Computer Modern, released under the GUST Font License and the GPL 3 with its font exception), resvg under the Mozilla Public License 2.0, HarfBuzz under its "Old MIT" license (<https://github.com/harfbuzz/harfbuzz/blob/main/COPYING>), and the other libraries under the MIT or ISC licenses. Everything is used unmodified. Diagrams contain outlines of the label fonts, or small embedded subsets of them when text stays editable, which these licenses allow. resvg is used only by the command-line tool; it is not part of the website. Development tools (TypeScript, ESLint, Prettier, Vitest, Playwright, axe-core, fast-check) are used only to build and test Xematics.
 
 The complete copyright notices and license texts are collected from each package when the site is built and published with it as third-party-notices.txt.
