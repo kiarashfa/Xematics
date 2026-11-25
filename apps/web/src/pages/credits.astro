@@ -1,20 +1,18 @@
 ---
-// Credits: the component tables from THIRD_PARTY.md and a summary of the licenses. The full
+// Credits: the component tables from THIRD_PARTY.md with their short notes. The full
 // notices are published as a text file, so this page stays short.
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { creditTables, licenseSummary } from '../notices.ts';
+import { creditTables, sectionNotes } from '../notices.ts';
 import { SITE } from '../site.config.ts';
 
 const base = import.meta.env.BASE_URL;
 const tables = creditTables();
-// The first paragraph; the second only describes the notices file, linked below instead.
-const [summary] = licenseSummary();
 const slug = (title: string) => title.toLowerCase().replace(/[^a-z]+/g, '-');
 ---
 
 <BaseLayout
   title="Credits"
-  description="The fonts and libraries Xematics is built on, with their versions and licenses."
+  description="The fonts, libraries and services Xematics is built on, with their licenses."
 >
   <article class="page prose credits">
     <p class="kicker">Credits</p>
@@ -45,11 +43,12 @@ const slug = (title: string) => title.toLowerCase().replace(/[^a-z]+/g, '-');
             ))}
           </tbody>
         </table>
+        {sectionNotes(table.title).map((p) => (
+          <p>{p}</p>
+        ))}
       </section>
     ))}
 
-    <h2>Licenses in short</h2>
-    <p>{summary}</p>
     <p>
       Read the <a href={`${base}third-party-notices.txt`}>full notices and license texts</a>, or{' '}
       <a href={`${SITE.repoUrl}/blob/main/THIRD_PARTY.md`}>THIRD_PARTY.md</a> in the source.

@@ -18,11 +18,13 @@
     "test": "pnpm -r test",
     "test:update": "pnpm --filter @xematics/core exec vitest run --update",
     "test:e2e": "pnpm --filter @xematics/web test:e2e",
+    "notices:check": "node scripts/notices.ts --check",
+    "notices:update": "node scripts/notices.ts --update",
     "check:text": "node scripts/check-public-text.ts",
     "check:leaks": "node scripts/check-build-leaks.ts",
     "check:tikz": "node scripts/check-tikz.ts",
     "check:budgets": "node scripts/check-budgets.ts",
-    "check": "pnpm lint && pnpm format:check && pnpm typecheck && pnpm test && pnpm build && pnpm check:budgets && pnpm check:text && pnpm check:leaks"
+    "check": "pnpm lint && pnpm format:check && pnpm typecheck && pnpm test && pnpm build && pnpm notices:check && pnpm check:budgets && pnpm check:text && pnpm check:leaks"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",
