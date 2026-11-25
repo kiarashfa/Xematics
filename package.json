@@ -12,8 +12,8 @@
     "build": "pnpm --filter @xematics/web build",
     "brand": "pnpm --filter @xematics/web brand",
     "lint": "eslint .",
-    "format": "prettier --write . !pnpm-lock.yaml",
-    "format:check": "prettier --check . !pnpm-lock.yaml",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
     "typecheck": "tsc -p scripts && pnpm -r typecheck",
     "test": "pnpm -r test",
     "test:update": "pnpm --filter @xematics/core exec vitest run --update",
@@ -42,21 +42,5 @@
     "typescript": "6.0.3",
     "typescript-eslint": "8.72.2",
     "vitest": "5.1.0"
-  },
-  "prettier": {
-    "singleQuote": true,
-    "printWidth": 100,
-    "plugins": [
-      "prettier-plugin-astro",
-      "prettier-plugin-svelte"
-    ],
-    "overrides": [
-      {
-        "files": "*.astro",
-        "options": {
-          "parser": "astro"
-        }
-      }
-    ]
   }
 }
