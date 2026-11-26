@@ -9,9 +9,4 @@ export const SITE = {
   /** Path prefix of the GitHub project page. Change to '/' for a custom domain. */
   basePath: '/Xematics/',
   repoUrl: 'https://github.com/kiarashfa/Xematics',
-  analytics: {
-    ga4MeasurementId: 'G-LW5F9VRHYL',
-    /** GA loads only after the visitor accepts in the consent bar (components/ConsentBar.astro). */
-    enabled: true,
-  },
 } as const;

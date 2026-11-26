@@ -971,12 +971,7 @@
       {@render group(2, 'Feedback', 'external', 'Feedback', 'Feedback', '', gHelp2)}
       {#snippet gHelp3()}
         <a class="small" href={`${import.meta.env.BASE_URL}about/#privacy`}>Privacy</a>
-        <button
-          type="button"
-          class="small"
-          onclick={() => document.dispatchEvent(new CustomEvent('xm:consent-open'))}
-          >Cookie settings</button
-        >
+        <button type="button" class="small" data-consent-open>Cookie settings</button>
       {/snippet}
       {@render group(3, 'Privacy', 'check', 'Privacy', 'Privacy', 'stack', gHelp3)}
     {/if}

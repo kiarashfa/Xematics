@@ -126,25 +126,33 @@ const support = [
       <h2 id="privacy">Privacy</h2>
       <p>
         Xematics has no server, no database and no accounts. Your diagrams, name and picture stay in
-        this browser unless you share a diagram, download your save file or turn on cloud save. If
-        you accept analytics, Google Analytics counts visits to the site but never sees your
-        diagrams, name or picture; if you decline, it is not loaded at all. You can change your
-        answer at any time:{' '}
+        this browser unless you share a diagram, download your save file or turn on cloud save.
+      </p>
+      <h3>Analytics</h3>
+      <p>
+        If you accept analytics in the cookie bar, Google Analytics counts visits to this site: the
+        page, which part of the world you visit from and your browser type. It never receives your
+        diagrams, name and picture, and if you decline it is not loaded at all. One answer covers
+        every project on kiarashfa.github.io. You can change it at any time:{' '}
         <button type="button" class="inline-button" data-consent-open>
           Cookie settings
         </button>
         .
       </p>
+      <h3 id="cloud-save">Cloud save</h3>
       <p>
-        <strong>Cloud save</strong> is off unless you turn it on in{' '}
-        <a href={`${base}user/`}>your profile</a>. Your browser then keeps a copy of your save in
-        your own Google Drive or Dropbox, in a private folder only Xematics can use, and nothing
-        passes through any server of ours. You can disconnect at any time, which also removes the
-        access. Data from Google is handled under the{' '}
+        Cloud save is optional. If you connect Google Drive or Dropbox, Xematics keeps one file in a
+        private app folder of your own account, straight from your browser and never through a
+        server of ours. It sees nothing else there, and you can disconnect at any time. Use of
+        information received from Google APIs follows the{' '}
         <a href="https://developers.google.com/terms/api-services-user-data-policy">
           Google API Services User Data Policy
         </a>
-        , including its Limited Use requirements.
+        , including the Limited Use requirements.
+      </p>
+      <p>
+        Questions about privacy? Open an issue on <a href={`${SITE.repoUrl}/issues`}>GitHub</a> or
+        write to <a href="mailto:kiarashfa@gmail.com">kiarashfa@gmail.com</a>.
       </p>
 
       <h2>Feedback</h2>
@@ -298,6 +306,12 @@ const support = [
     padding-bottom: 6px;
     border-bottom: 1px solid var(--line);
     font-size: 1.2rem;
+    font-weight: 600;
+  }
+
+  .body h3 {
+    margin: 22px 0 6px;
+    font-size: 1.02rem;
     font-weight: 600;
   }
 

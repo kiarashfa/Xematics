@@ -177,9 +177,9 @@
           <button
             type="button"
             class="ph-row"
+            data-consent-open
             onclick={() => {
               menu = false;
-              document.dispatchEvent(new CustomEvent('xm:consent-open'));
             }}><Icon name="help" /><span class="ph-label">Cookie settings</span></button
           >
         </li>

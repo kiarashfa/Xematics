@@ -17,7 +17,9 @@ export default defineConfig({
       origins: [
         {
           origin: `http://localhost:${PORT}`,
-          localStorage: [{ name: 'xm-consent', value: 'denied' }],
+          localStorage: [
+            { name: 'kfa-consent', value: JSON.stringify({ v: 1, analytics: 'denied' }) },
+          ],
         },
       ],
     },
