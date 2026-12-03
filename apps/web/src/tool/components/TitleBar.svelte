@@ -1,7 +1,7 @@
 <script lang="ts">
   import wordmark from '../../assets/wordmark.svg?raw';
   import Avatar from '../../user/Avatar.svelte';
-  import { PROVIDERS } from '../../user/local.ts';
+  import { PROVIDERS } from '../../lib/cloud/state.ts';
   import { visitor } from '../../user/visitor.svelte.ts';
   import { copyShareLink } from '../actions.ts';
   import { tool } from '../state.svelte.ts';
@@ -38,7 +38,7 @@
   };
 
   async function saveNow() {
-    const cloud = await import('../../user/cloud.ts');
+    const cloud = await import('../../lib/cloud/index.ts');
     try {
       await cloud.sync({ interactive: true });
     } catch (error) {

@@ -5,7 +5,7 @@
   import { parseSafeSvg } from '../../safe-svg.ts';
   import { EXAMPLES, tool } from '../../state.svelte.ts';
   import Avatar from '../../../user/Avatar.svelte';
-  import { PROVIDERS } from '../../../user/local.ts';
+  import { PROVIDERS } from '../../../lib/cloud/state.ts';
   import { visitor } from '../../../user/visitor.svelte.ts';
   import Icon from '../Icon.svelte';
   import Sheet from './Sheet.svelte';

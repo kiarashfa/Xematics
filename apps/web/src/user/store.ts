@@ -13,7 +13,9 @@ import {
 } from '@xematics/core';
 import { EXAMPLES } from '../tool/documents.ts';
 import { finished, KEY, loadRaw, open, STORE } from './idb.ts';
-import { CHANGED_EVENT, CHANGED_KEY, PROFILE_KEY, writeJson, type ProfileMirror } from './local.ts';
+import { cloudConfig } from '../lib/cloud/config.ts';
+import { markChanged } from '../lib/cloud/state.ts';
+import { PROFILE_KEY, writeJson, type ProfileMirror } from './local.ts';
 
 export interface WorkspaceStore {
   load(): Promise<Workspace | undefined>;
@@ -28,8 +30,7 @@ function announce(workspace: Workspace | undefined): void {
     ? { name: p.name, picture: p.picture ?? null, emoji: p.emoji ?? null, mono: p.mono ?? null }
     : null;
   writeJson(PROFILE_KEY, mirror);
-  writeJson(CHANGED_KEY, new Date().toISOString());
-  dispatchEvent(new CustomEvent(CHANGED_EVENT));
+  markChanged();
 }
 
 export const browserStore: WorkspaceStore = {
@@ -114,6 +115,6 @@ export async function clearBrowser(): Promise<void> {
   transaction.objectStore(STORE).delete(KEY);
   await finished(transaction);
   writeJson(PROFILE_KEY, null);
-  writeJson(CHANGED_KEY, null);
-  dispatchEvent(new CustomEvent(CHANGED_EVENT));
+  writeJson(cloudConfig.keys.changed, null);
+  dispatchEvent(new CustomEvent(cloudConfig.events.changed));
 }

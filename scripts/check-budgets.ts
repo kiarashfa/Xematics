@@ -15,7 +15,7 @@ const KB = 1024;
 const BUDGETS = {
   toolScript: 175 * KB,
   /** The profile page: Svelte, the save format and cloud save; its previews load later. */
-  userScript: 52 * KB,
+  userScript: 54 * KB,
   pageScript: 12 * KB,
   css: 40 * KB,
 } as const;

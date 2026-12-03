@@ -2,7 +2,8 @@
   // Cloud save on the profile page: connect Google Drive or Dropbox, see when it last saved, save
   // now or disconnect. `compact` is the first-visit version: just the two connect buttons.
   import type { Snippet } from 'svelte';
-  import { ago, PROVIDERS, type Provider } from './local.ts';
+  import { PROVIDERS, type Provider } from '../lib/cloud/state.ts';
+  import { ago } from './local.ts';
   import {
     AVAILABLE,
     connectDropbox,
@@ -10,7 +11,7 @@
     disconnect,
     loadGoogle,
     sync,
-  } from './cloud.ts';
+  } from '../lib/cloud/index.ts';
   import { visitor } from './visitor.svelte.ts';
 
   let {
@@ -31,7 +32,7 @@
     dropbox: 'Its own folder, Apps/Xematics',
   };
 
-  async function run(provider: Provider, task: () => Promise<{ imported: string } | void>) {
+  async function run(provider: Provider, task: () => Promise<{ imported: string | null } | void>) {
     busy = provider;
     try {
       const result = await task();

@@ -18,9 +18,10 @@
   import type PicturePicker from './PicturePicker.svelte';
   import type { SettingsPatch } from './library.ts';
   import type * as Render from './render.ts';
-  import { finishDropbox, isDropboxReturn, startAutoSave } from './cloud.ts';
+  import { finishDropbox, isDropboxReturn, startAutoSave } from '../lib/cloud/index.ts';
   import { loadRaw } from './idb.ts';
-  import { ago, cloudState, onLocalChange } from './local.ts';
+  import { cloudState } from '../lib/cloud/state.ts';
+  import { ago, onLocalChange } from './local.ts';
   import { browserStore, describeMerge, updateProfile } from './store.ts';
   import { visitor } from './visitor.svelte.ts';
 

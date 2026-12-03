@@ -16,7 +16,9 @@
   import { chooseSourceFile, exportAs } from './actions.ts';
   import { loadEngine } from './engine.ts';
   import { tool } from './state.svelte.ts';
-  import { CHANGED_KEY, cloudState, onLocalChange } from '../user/local.ts';
+  import { cloudConfig } from '../lib/cloud/config.ts';
+  import { cloudState } from '../lib/cloud/state.ts';
+  import { onLocalChange } from '../user/local.ts';
   import { browserStore } from '../user/store.ts';
   import { visitor } from '../user/visitor.svelte.ts';
 
@@ -58,7 +60,7 @@
     // another tab empties the save: the editor starts over instead of saving its copy back.
     let reading = false;
     const signedOut = (event: StorageEvent) => {
-      if (event.key === CHANGED_KEY && event.newValue === null) location.reload();
+      if (event.key === cloudConfig.keys.changed && event.newValue === null) location.reload();
     };
     addEventListener('storage', signedOut);
     const offChanges = onLocalChange(() => {
@@ -71,7 +73,7 @@
         .finally(() => (reading = false));
     });
     // With a cloud save connected, the editor keeps it up to date (the code loads only then).
-    if (cloudState()) void import('../user/cloud.ts').then((cloud) => cloud.startAutoSave());
+    if (cloudState()) void import('../lib/cloud/index.ts').then((cloud) => cloud.startAutoSave());
     // Warn before leaving only while a save is pending or storage is blocked.
     const guard = (event: BeforeUnloadEvent) => {
       if (tool.saveStatus !== 'saved') event.preventDefault();

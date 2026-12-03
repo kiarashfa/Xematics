@@ -72,15 +72,8 @@ const person =
 
 <script>
   import { loadRaw } from '../user/idb.ts';
-  import {
-    ago,
-    cloudDot,
-    cloudState,
-    onLocalChange,
-    paintAvatar,
-    profileMirror,
-    PROVIDERS,
-  } from '../user/local.ts';
+  import { ago, onLocalChange, paintAvatar, profileMirror } from '../user/local.ts';
+  import { cloudDot, cloudState, PROVIDERS } from '../lib/cloud/state.ts';
 
   const root = document.querySelector<HTMLElement>('[data-profile]');
   const trigger = root?.querySelector<HTMLButtonElement>('[data-profile-trigger]');

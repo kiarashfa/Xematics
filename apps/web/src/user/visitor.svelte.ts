@@ -1,15 +1,10 @@
 // The visitor as Svelte components see it: name and picture, cloud connection and the state of
 // the last cloud save, kept current when anything changes here or in another tab.
 
-import {
-  CLOUD_EVENT,
-  cloudDot,
-  cloudState,
-  onLocalChange,
-  profileMirror,
-  type CloudState,
-  type ProfileMirror,
-} from './local.ts';
+import type { CloudError } from '../lib/cloud/errors.ts';
+import { cloudConfig } from '../lib/cloud/config.ts';
+import { cloudDot, cloudState, type CloudState } from '../lib/cloud/state.ts';
+import { onLocalChange, profileMirror, type ProfileMirror } from './local.ts';
 
 export type SyncState = 'idle' | 'saving' | 'saved' | 'auth' | 'error';
 
@@ -37,12 +32,12 @@ class Visitor {
     if (this.#started) return;
     this.#started = true;
     onLocalChange(this.read);
-    addEventListener(CLOUD_EVENT, (event) => {
-      const detail = (event as CustomEvent<{ state: SyncState; message?: string } | undefined>)
+    addEventListener(cloudConfig.events.cloud, (event) => {
+      const detail = (event as CustomEvent<{ state: SyncState; error?: CloudError } | undefined>)
         .detail;
       if (detail) {
         this.sync = detail.state;
-        this.message = detail.message ?? '';
+        this.message = detail.error?.message ?? '';
       }
     });
     setInterval(() => (this.now = Date.now()), 30_000);
