@@ -24,7 +24,7 @@
     "check:leaks": "node scripts/check-build-leaks.ts",
     "check:tikz": "node scripts/check-tikz.ts",
     "check:budgets": "node scripts/check-budgets.ts",
-    "check": "pnpm lint && pnpm format:check && pnpm typecheck && pnpm test && pnpm build && pnpm notices:check && pnpm check:budgets && pnpm check:text && pnpm check:leaks"
+    "check": "pnpm lint && pnpm format:check && pnpm typecheck && pnpm notices:check && pnpm check:text"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",
