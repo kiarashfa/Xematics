@@ -2,6 +2,7 @@
   "name": "xematics",
   "private": true,
   "type": "module",
+  "version": "1.8.0",
   "license": "SEE LICENSE IN LICENSE",
   "packageManager": "pnpm@12.16.1",
   "engines": {
