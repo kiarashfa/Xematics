@@ -52,8 +52,10 @@ const entries = [
       </ol>
     </div>
   </section>
-  <script is:inline define:vars={{ base }}>
+  <script>
     // GitHub Pages paths are case-sensitive: send /xematics/... to /Xematics/...
+    // (a bundled script, not an inline one: the page's Content-Security-Policy allows only hashed ones)
+    const base = import.meta.env.BASE_URL;
     const path = location.pathname;
     if (!path.startsWith(base) && path.toLowerCase().startsWith(base.toLowerCase())) {
       location.replace(base + path.slice(base.length) + location.search + location.hash);

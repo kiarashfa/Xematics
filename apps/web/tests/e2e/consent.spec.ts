@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { GA_MEASUREMENT_ID } from '../src/config/measurement-id.ts';
+import { GA_MEASUREMENT_ID } from '../../src/config/measurement-id.ts';
 
 test.use({ storageState: { cookies: [], origins: [] } });
 
@@ -30,36 +30,8 @@ const pageLocations = (page: Page) =>
       .flatMap((fields) => (fields?.page_location ? [fields.page_location] : [])),
   );
 
-test('first visit shows the bar and loads nothing from Google', async ({ page }) => {
-  const google = await watchGoogle(page);
-  await page.goto('./');
-  await expect(consentBar(page)).toBeVisible();
-  expect(google).toEqual([]);
-});
-
-test('rejecting hides the bar for good and loads nothing', async ({ page }) => {
-  const google = await watchGoogle(page);
-  await page.goto('./');
-  const bar = consentBar(page);
-  await bar.getByRole('button', { name: 'Reject' }).click();
-  await expect(bar).toBeHidden();
-  const stored = await page.evaluate(() => localStorage.getItem('kfa-consent'));
-  expect(JSON.parse(stored ?? '{}')).toMatchObject({ v: 1, analytics: 'denied' });
-  await page.reload();
-  await expect(bar).toBeHidden();
-  expect(google).toEqual([]);
-});
-
-test('accepting on localhost reports nothing without the debug flag', async ({ page }) => {
-  const google = await watchGoogle(page);
-  await page.goto('./');
-  await consentBar(page).getByRole('button', { name: 'Accept' }).click();
-  await expect(consentBar(page)).toBeHidden();
-  await page.reload();
-  await expect(consentBar(page)).toBeHidden();
-  expect(google).toEqual([]);
-});
-
+// The shared suite (standards/standards.spec.ts) covers: the bar on a first visit with nothing sent,
+// Reject remembered, Accept on localhost reporting nothing. These are the rest.
 test('accepting sends only the origin and path, never the share link', async ({ page }) => {
   const google = await watchGoogle(page);
   await reportFromLocalhost(page);

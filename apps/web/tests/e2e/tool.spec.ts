@@ -2,7 +2,7 @@ import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 import { readFile } from 'node:fs/promises';
 
-const GOLDEN = new URL('../../../packages/core/test/golden/', import.meta.url);
+const GOLDEN = new URL('../../../../packages/core/test/golden/', import.meta.url);
 const WCAG = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
 
 // Every editor flow (fonts, math, WebAssembly, PNG export) must work under the site's CSP.
@@ -545,7 +545,7 @@ test.describe('desktop editor', () => {
     await openEditor(page);
     await source(page).fill(
       await readFile(
-        new URL('../../../packages/core/test/fixtures/boxes.yaml', import.meta.url),
+        new URL('../../../../packages/core/test/fixtures/boxes.yaml', import.meta.url),
         'utf8',
       ),
     );
@@ -705,7 +705,7 @@ test.describe('saving and sharing', () => {
 
 test.describe('text and math', () => {
   test.skip(({ isMobile }) => isMobile, 'Ribbon layout is desktop only');
-  const FIXTURES = new URL('../../../packages/core/test/fixtures/', import.meta.url);
+  const FIXTURES = new URL('../../../../packages/core/test/fixtures/', import.meta.url);
 
   async function exportSvg(page: Page) {
     const download = page.waitForEvent('download');

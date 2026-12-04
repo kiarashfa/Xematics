@@ -28,3 +28,5 @@ blob-report/
 # OS files
 .DS_Store
 Thumbs.db
+apps/web/tests/e2e/.results/
+apps/web/tests/e2e/.report/
