@@ -1,16 +1,17 @@
 {
   "name": "@xematics/web",
-  "version": "1.8.0",
+  "version": "1.9.0",
   "private": true,
   "type": "module",
   "license": "SEE LICENSE IN ../../LICENSE",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "astro build && pnpm build:offline",
     "preview": "astro preview",
     "typecheck": "astro check && svelte-check --tsconfig ./tsconfig.json --fail-on-warnings && tsc -p scripts",
     "test:e2e": "playwright test --config tests/e2e/playwright.config.ts",
-    "brand": "node scripts/brand/brand.ts"
+    "brand": "node scripts/brand/brand.ts",
+    "build:offline": "node scripts/offline/make-sw.mjs dist"
   },
   "dependencies": {
     "@astrojs/mdx": "8.1.4",

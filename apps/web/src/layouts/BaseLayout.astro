@@ -22,5 +22,9 @@ type Props = HeadProps;
     </main>
     <SiteFooter />
     <ConsentBar />
+    <script>
+      import { initPwa } from '../lib/pwa.ts';
+      initPwa({ base: import.meta.env.BASE_URL, enabled: import.meta.env.PROD });
+    </script>
   </body>
 </html>

@@ -1,0 +1,8 @@
+{
+  "lazy": [
+    "_astro/*.woff",
+    "_astro/*.woff2",
+    "_astro/{greek,greek-ss,cyrillic,cyrillic-ss,hebrew,arabic,devanagari,cherokee,braille,braille-d,phonetics,phonetics-ss,PUA,symbols,symbols-b-i,monospace,monospace-ex,monospace-l,sans-serif,sans-serif-b,sans-serif-bi,sans-serif-ex,sans-serif-i,sans-serif-r,fraktur,script,calligraphic,cjk-sc,cjk-jp,cjk-kr}.*.js"
+  ],
+  "eager": ["_astro/*-latin-*.woff", "_astro/*-latin-*.woff2"]
+}
