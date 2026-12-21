@@ -60,7 +60,7 @@ test('the name is edited in place and shows in the header menu', async ({ page }
   await page.getByRole('button', { name: 'Your profile: Ada Lovelace' }).click();
   const menu = page.locator('#profile-menu');
   await expect(menu).toBeVisible();
-  await expect(menu).toContainText('1 diagram in this browser');
+  await expect(menu).toContainText('1 diagram, saved only in this browser');
   await page.keyboard.press('Escape');
   await expect(menu).toBeHidden();
 });

@@ -28,8 +28,8 @@
   let busy = $state<Provider | null>(null);
   const order = (['google', 'dropbox'] as const).filter((p) => AVAILABLE[p]);
   const HOME: Record<Provider, string> = {
-    google: 'A hidden app folder in your Drive; Xematics sees only its own file',
-    dropbox: 'Its own folder, Apps/Xematics',
+    google: 'One small save file kept in your own Google Drive.',
+    dropbox: 'One small save file kept in your own Dropbox.',
   };
 
   async function run(provider: Provider, task: () => Promise<{ imported: string | null } | void>) {
@@ -81,9 +81,8 @@
     if (visitor.sync === 'saving' || busy) return `Saving to ${where}…`;
     if (visitor.dot === 'auth') return `${where} needs you to sign in again.`;
     if (visitor.dot === 'pending') return 'Changes waiting to be saved.';
-    return s.savedAt
-      ? `Saved to ${where} · ${ago(s.savedAt, visitor.now)}`
-      : `Connected to ${where}.`;
+    const last = s.syncedAt ?? s.savedAt;
+    return last ? `Saved to ${where} · ${ago(last, visitor.now)}` : `Connected to ${where}.`;
   });
 </script>
 

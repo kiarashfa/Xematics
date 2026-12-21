@@ -33,15 +33,15 @@ const person =
         <p class="name" data-profile-name>
           Your desk
         </p>
+        <button type="button" class="sync" data-profile-sync hidden>
+          <i class="avatar-dot" data-cloud-dot></i>
+          <span></span>
+        </button>
         <p class="sub" data-profile-sub>
           No profile in this browser yet
         </p>
       </div>
     </div>
-    <p class="sync" data-profile-sync hidden>
-      <i class="avatar-dot" data-cloud-dot></i>
-      <span></span>
-    </p>
     <nav aria-label="Profile">
       <a href={`${base}user/`} data-profile-main>
         Your profile
@@ -96,16 +96,19 @@ const person =
     const name = profile?.name.trim();
     root.querySelector('[data-profile-name]')!.textContent = name || 'Your desk';
     trigger?.setAttribute('aria-label', name ? `Your profile: ${name}` : 'Your profile');
-    const sync = root.querySelector<HTMLElement>('[data-profile-sync]')!;
+    const sync = root.querySelector<HTMLButtonElement>('[data-profile-sync]')!;
     sync.hidden = !cloud;
+    // A click on "waiting" or "sign in again" saves now; a saved line is only text.
+    sync.disabled = dot !== 'pending' && dot !== 'auth';
     if (cloud) {
       const where = PROVIDERS[cloud.provider];
+      const last = cloud.syncedAt ?? cloud.savedAt;
       sync.querySelector('span')!.textContent =
         dot === 'auth'
-          ? `${where} needs you to sign in again`
+          ? 'Sign in again to save · Tap here'
           : dot === 'pending'
-            ? `Changes waiting to save to ${where}`
-            : `Saved to ${where}${cloud.savedAt ? ` · ${ago(cloud.savedAt)}` : ''}`;
+            ? 'Changes waiting to be saved · Tap to save'
+            : `Saved to ${where}${last ? ` · ${ago(last)}` : ''}`;
     }
   }
 
@@ -124,10 +127,16 @@ const person =
       // A damaged save shows as empty here; the profile page explains.
     }
     const has = !!raw;
+    // "Saved only in this browser" matters only without a cloud; with nothing saved the line is empty.
+    const things = `${count} ${count === 1 ? 'diagram' : 'diagrams'}`;
     root!.querySelector('[data-profile-sub]')!.textContent = has
-      ? `${count} ${count === 1 ? 'diagram' : 'diagrams'} in this browser`
+      ? count === 0
+        ? ''
+        : cloudState()
+          ? things
+          : `${things}, saved only in this browser`
       : profileMirror()
-        ? 'Nothing saved in this browser yet'
+        ? ''
         : 'No profile in this browser yet';
     root!.querySelector<HTMLElement>('[data-profile-download]')!.hidden = !has;
     root!.querySelector<HTMLElement>('[data-profile-out]')!.hidden = !has && !profileMirror();
@@ -215,6 +224,20 @@ const person =
   root?.querySelector('[data-profile-download-first]')?.addEventListener('click', download);
   root?.querySelector('[data-profile-out-anyway]')?.addEventListener('click', () => void signOut());
 
+  root?.querySelector('[data-profile-sync]')?.addEventListener('click', async () => {
+    const m = await import('../lib/cloud/index.ts');
+    try {
+      await m.sync({ interactive: true });
+      note!.textContent = '';
+    } catch (error) {
+      // Dropbox lost its lasting access: sign in again (the page leaves and comes back).
+      if (error instanceof m.CloudError && error.code === 'dropboxAgain') {
+        await m.connectDropbox().catch(() => {});
+      } else note!.textContent = error instanceof Error ? error.message : '';
+    }
+    paint();
+  });
+
   onLocalChange(paint);
   paint();
 </script>
@@ -284,15 +307,31 @@ const person =
     color: var(--muted);
   }
 
+  .sub:empty {
+    display: none;
+  }
+
   .sync {
     display: flex;
     align-items: center;
     gap: 8px;
     margin: 0;
-    padding: 9px 14px;
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
     font-size: 0.8rem;
     color: var(--muted);
-    border-bottom: 1px solid var(--line);
+    text-align: left;
+    cursor: pointer;
+  }
+
+  .sync:disabled {
+    cursor: default;
+  }
+
+  .sync[hidden] {
+    display: none;
   }
 
   .sync .avatar-dot {
