@@ -46,7 +46,6 @@ jobs:
 
       - run: pnpm check:leaks
 
-
       - name: Browser tests
         run: pnpm test:e2e
 
@@ -77,8 +76,9 @@ jobs:
 
       - run: node scripts/check-tikz.ts
 
+  # Waits for both jobs: a TikZ export that no longer compiles stops the deploy too.
   deploy:
-    needs: build
+    needs: [build, tikz]
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:
