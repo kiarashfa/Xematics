@@ -17,9 +17,7 @@ export default {
   primary: '#5b9bd5',
   secondary: '#c9b27a',
   // The icon tile shown on the card.
-  icon: 'public/favicon.svg',
-  iconBackground: '#f6f2ea',
-  iconPadding: 0.18,
+  icon: 'public/icon-512.png',
   bodyFont: 'Archivo',
   fonts: [
     { family: 'Archivo', file: 'scripts/brand/fonts/archivo-700-normal.woff', weight: 700 },

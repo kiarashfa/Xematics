@@ -1,6 +1,5 @@
 <script lang="ts">
   import { renderDiagram, type WorkspaceDocument } from '@xematics/core';
-  import wordmark from '../../../assets/wordmark.svg?raw';
   import { openSourceFile, openWorkspaceFile, saveWorkspace } from '../../actions.ts';
   import { parseSafeSvg } from '../../safe-svg.ts';
   import { EXAMPLES, tool } from '../../state.svelte.ts';
@@ -77,8 +76,11 @@
 
 <div class="files">
   <header class="ph-bar">
-    <!-- eslint-disable-next-line svelte/no-at-html-tags -- static wordmark generated at build time -->
-    <a class="brand" href={home} aria-label="Xematics home">{@html wordmark}</a>
+    <a class="brand" href={home} aria-label="Xematics home">
+      <svg viewBox="0 -65 353.37 67.4" aria-hidden="true"
+        ><use href="{home}wordmark.svg#word" /></svg
+      >
+    </a>
     <h1 class="sr-only">Documents</h1>
     <span class="grow"></span>
     <a class="me" href={`${home}user/`} aria-label="Your profile"

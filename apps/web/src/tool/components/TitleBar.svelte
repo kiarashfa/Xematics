@@ -1,5 +1,4 @@
 <script lang="ts">
-  import wordmark from '../../assets/wordmark.svg?raw';
   import Avatar from '../../user/Avatar.svelte';
   import { PROVIDERS } from '../../lib/cloud/state.ts';
   import { visitor } from '../../user/visitor.svelte.ts';
@@ -48,8 +47,9 @@
 </script>
 
 <header class="titlebar">
-  <!-- eslint-disable-next-line svelte/no-at-html-tags -- static wordmark generated at build time -->
-  <a class="brand" href={home} aria-label="Xematics home">{@html wordmark}</a>
+  <a class="brand" href={home} aria-label="Xematics home">
+    <svg viewBox="0 -65 353.37 67.4" aria-hidden="true"><use href="{home}wordmark.svg#word" /></svg>
+  </a>
   <button
     type="button"
     class="icon"
